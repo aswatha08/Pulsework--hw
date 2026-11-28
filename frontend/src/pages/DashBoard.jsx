@@ -31,8 +31,8 @@ const addStudent=(student)=>{
 
     // </div>
     <>
-    <h1>Dashboard </h1>
-    <p> Students count: {students.length} </p>
+    <h6>Dashboard </h6>
+    <p>Students count: {students.length} </p>
     <StudentForm addOn={addStudent}/>
     <>
     {students.map((s,index)=>(

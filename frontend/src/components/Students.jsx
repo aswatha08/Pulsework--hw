@@ -1,11 +1,86 @@
-import React from 'react'
+import React, { useState} from 'react'
+import axios from'axios'
+
+
+const allowedDomain = "https://jsonplaceholder.typicode.com";
+
+const api=axios.create({
+  baseURL:allowedDomain
+})
+api.interceptors.request.use((config)=>{
+   const url=new URL(config.url,config.baseURL);
+   if(url.origin!==allowedDomain)
+   {
+    throw new Error("Request to unallowed Domain");
+   } 
+   return config;
+});
 
 const Students = () => {
+  const [students,setStudents]=useState([]);
+  const[name,setname]=useState("");
+  const[email,setemail]=useState("")
+  const getstudents=async()=>{
+    try{
+      const response=await api.get("/users");
+      setStudents(response.data);
+    }catch(error){
+      console.error("Error fetching students : ",error);
+    }
+  };
+  
+  //add students
+
+  const addstudents=async()=>{
+    try{
+      const response = await api.post("/users",{name:name,email:email});
+      setStudents([...students,response.data]);
+      setname("")
+      setemail("")
+    }catch(error){
+      console.error("Error adding student: ",error);
+    }
+   
+  }
+
+  //edit student
+
+
+  //update students
+   const updateStudent=async(id)=>
+  {
+    try{
+      const response=await api.put(`/users/${id}`,{name:name,email:email});
+      setStudents(
+      students.map((student)=>
+        student.id===id ? response.data:student
+    ))
+  }
+    catch(error){
+      console.error("Error updating student:",error);
+    }
+  };
   return (
-    <div>Students
-        <h2> Welcome Students 
-            
-        </h2>
+    <div>
+      <p>Students data</p><br></br>
+      <button className="bg-orange-200 text-black" onClick={getstudents} >Get Students</button><br></br>
+      <br></br> 
+      <input
+      type="text" placeholder='enter name' value={name} onChange={(e)=>setname(e.target.value)} /><br></br>
+      <input
+      type="text" placeholder='enter email' value={email} onChange={(e)=>setemail(e.target.value)} />
+      <button className="bg-orange-200 text-black" onClick={addstudents}>Add Students</button>
+        
+      <ul>
+        <br></br>
+        {students.map((student)=>(
+          <li key={student.id}>  {student.id} -- {student.name} -- {student.email} <br></br>
+          <button onClick={()=>setname(student.name )& setemail(student.email)} >  edit</button> <br></br>
+          <button onClick={()=>updateStudent(student.id)}>  Update</button>
+          </li>
+          
+        ))}
+      </ul>
     </div>
   )
 }

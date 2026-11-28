@@ -16,6 +16,7 @@ const StudentForm = ({addOn}) => {
   return (
     <div>
         <form onSubmit={handleSubmit(submit)}>
+          <br></br>
             <input placeholder="enter the name" {...register("name")}/>
             <p>{errors.name?.message}</p>
 

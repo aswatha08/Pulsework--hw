@@ -10,6 +10,8 @@ import {Routes,Route} from "react-router-dom"
 import About from './components/About'
 import Students from './components/Students'
 import Settings from './components/Settings'
+import Crash from './pages/Crash'
+import ErrorBoundary from './components/ErrorBoundary'
 
 
 const App = () => {
@@ -18,12 +20,15 @@ const App = () => {
     <Navbar/>
     <div className = "flex">   
       <Sidebar/>
+      <ErrorBoundary>
       <Routes>
         <Route path = "/" element = {<DashBoard/>}/>
         <Route path = "/about" element = {<About/>}/>
         <Route path = "/students" element = {<Students/>}/>
         <Route path = "/settings" element = {<Settings/>}/>
+        <Route path = "/crash" element = {<Crash/>}/>
       </Routes>
+      </ErrorBoundary>
       {/* <DashBoard/> */}
       {/* <Counter/> */}
     
