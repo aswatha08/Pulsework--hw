@@ -37,3 +37,4 @@ jobs:
         env:
           VITE_API_URL: https://pulsework-hw-rn6a.onrender.com
           VITE_SOCKET_URL: https://pulsework-hw-rn6a.onrender.com
+         
