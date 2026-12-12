@@ -1,3 +1,4 @@
+import "dotenv/config"
 import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({
@@ -5,10 +6,10 @@ const ai = new GoogleGenAI({
 });
 
 //convert text into embeddings
-export const createEmbedding = async(Text, taskType)=>{
+export const createEmbedding = async(text, taskType)=>{
     const response= await ai.models.embedContent({
         model: "gemini-embedding-001",
-        contents: Text,
+        contents: text,
         config: {
             taskType: taskType
         }
